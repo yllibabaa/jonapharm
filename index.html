@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JonaPharm | Health Pill Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">JP</div>
+        <div>
+          <strong>JonaPharm</strong>
+          <span>Wellness Product Hub</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="top-actions">
+        <button class="btn btn-secondary" id="open-login">Login</button>
+      </div>
+    </header>
+
+    <section class="hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow">Pharmacy Dashboard</p>
+        <h1>Sell smarter with a modern pill catalog</h1>
+        <p>Explore 200 professional pill examples, review their performance data, and create customer-ready purchases in a polished dashboard experience.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">Browse Pills</a>
+          <button class="btn btn-secondary" id="open-register">Register</button>
+        </div>
+      </div>
+      <div class="hero-stats-card">
+        <div class="stat-block">
+          <span>200</span>
+          <p>Products ready</p>
+        </div>
+        <div class="stat-block">
+          <span>8</span>
+          <p>Categories</p>
+        </div>
+        <div class="stat-block">
+          <span>98%</span>
+          <p>Customer satisfaction</p>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section id="dashboard" class="section dashboard-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Dashboard</p>
+            <h2>Sales insight & product performance</h2>
+          </div>
+          <div class="dashboard-actions">
+            <button class="btn btn-outline" id="refresh-data">Refresh Data</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="metric-card">
+            <h3>Monthly revenue</h3>
+            <p class="metric-value">$42,480</p>
+            <span>Live estimate from current catalog</span>
+          </article>
+          <article class="metric-card">
+            <h3>Most popular category</h3>
+            <p class="metric-value">Immune Support</p>
+            <span>High demand and fast-moving stock</span>
+          </article>
+          <article class="metric-card">
+            <h3>Top-performing pill</h3>
+            <p class="metric-value">VitalBoost 55</p>
+            <span>Highly rated for energy and recovery</span>
+          </article>
+          <article class="metric-card highlight-card">
+            <h3>Current funnel</h3>
+            <div class="funnel-bars">
+              <div><span>Viewed</span><strong>4,800</strong></div>
+              <div><span>Added</span><strong>1,150</strong></div>
+              <div><span>Purchased</span><strong>760</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="products" class="section products-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Product Catalog</p>
+            <h2>200 pill examples with full details</h2>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="search-input" placeholder="Search pills, benefits, categories..." />
+            <select id="category-filter">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+
+      <section id="about" class="section about-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">About Us</p>
+            <h2>Built for modern wellness commerce</h2>
+          </div>
+        </div>
+        <div class="about-copy">
+          <div>
+            <p>JonaPharm is a conceptual storefront and dashboard prototype designed for pharmacies, wellness brands, and healthcare retailers. The responsive interface is built with clean HTML, CSS, and JavaScript, making it easy to adapt into a real product-management system.</p>
+          </div>
+          <div class="feature-list">
+            <div class="feature-item"><strong>Product analytics</strong><p>Quick view of top pill trends and categories.</p></div>
+            <div class="feature-item"><strong>Detailed pill pages</strong><p>Performance, ingredients, and benefit details at a glance.</p></div>
+            <div class="feature-item"><strong>Fast user flow</strong><p>Login, register, browse, and buy with one interface.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Need help with your order or product line?</h2>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Reach our team</h3>
+            <p>Call or email our support team for product requests, wholesale information, or account help.</p>
+            <ul>
+              <li><strong>Email:</strong> support@jonapharm.example</li>
+              <li><strong>Phone:</strong> +1 (555) 012-0088</li>
+            </ul>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <label>Name<input type="text" name="name" placeholder="Your name" required /></label>
+            <label>Email<input type="email" name="email" placeholder="Your email" required /></label>
+            <label>Message<textarea name="message" rows="5" placeholder="How can we help?" required></textarea></label>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="login-modal">
+    <div class="modal-box">
+      <button class="close-modal" data-close>&times;</button>
+      <h2>Login to JonaPharm</h2>
+      <form id="login-form">
+        <label>Email<input type="email" name="email" placeholder="you@example.com" required /></label>
+        <label>Password<input type="password" name="password" placeholder="••••••••" required minlength="6" /></label>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <button type="button" class="btn btn-outline" id="show-register">Register</button>
+        </div>
+      </form>
+      <p class="modal-note">Use any email and create a password to simulate login. This demo stores session state locally in the browser.</p>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="register-modal">
+    <div class="modal-box">
+      <button class="close-modal" data-close>&times;</button>
+      <h2>Create account</h2>
+      <form id="register-form">
+        <label>Full Name<input type="text" name="name" placeholder="Jane Doe" required /></label>
+        <label>Email<input type="email" name="email" placeholder="you@example.com" required /></label>
+        <label>Password<input type="password" name="password" placeholder="Choose a password" required minlength="6" /></label>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Register</button>
+          <button type="button" class="btn btn-outline" id="show-login">Have an account?</button>
+        </div>
+      </form>
+      <p class="modal-note">Your account is created in the browser for demo purposes only.</p>
+    </div>
+  </div>
+
+  <div class="detail-panel hidden" id="pill-detail-panel">
+    <div class="detail-header">
+      <div>
+        <p class="eyebrow" id="detail-category"></p>
+        <h2 id="detail-name">Product name</h2>
+        <p id="detail-summary">Product tagline or description</p>
+      </div>
+      <button class="close-detail" id="close-detail">Close</button>
+    </div>
+    <div class="detail-body">
+      <img id="detail-image" alt="Pill image" />
+      <div class="detail-info">
+        <div class="price-row">
+          <span class="price" id="detail-price">$0.00</span>
+          <span class="pill-tag" id="detail-stock">In stock</span>
+        </div>
+        <div class="rating-row">
+          <span id="detail-rating">5.0 ★</span>
+          <span id="detail-reviews">0 reviews</span>
+        </div>
+        <div class="pill-performance" id="detail-performance"></div>
+        <div class="pill-benefits" id="detail-benefits"></div>
+        <div class="detail-actions">
+          <button class="btn btn-primary" id="buy-now">Buy Now</button>
+          <button class="btn btn-outline" id="add-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
